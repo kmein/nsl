@@ -1,7 +1,7 @@
 {
   description = "NSL - NixOS Subsystem for Linux: foreign distributions in systemd-nspawn, declared in your NixOS configuration";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/5dfba6236110080a54247d6460bc2ff5dda939cc";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
   outputs =
     { self, nixpkgs }:

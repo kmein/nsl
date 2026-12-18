@@ -200,7 +200,7 @@ let
           type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
           default = { };
           example = {
-            execConfig.Capability = "CAP_NET_ADMIN";
+            settings.Exec.Capability = "CAP_NET_ADMIN";
           };
           description = ''
             Settings merged into {option}`systemd.nspawn.<name>`, taking
@@ -259,7 +259,7 @@ let
     in
     lib.mkMerge [
       {
-        execConfig = {
+        settings.Exec = {
           Boot = true;
           # The template unit passes -U; the .nspawn file wins because it is
           # started with --settings=override.
@@ -281,12 +281,12 @@ let
               "replace-host";
           LinkJournal = "try-guest";
         };
-        filesConfig = {
+        settings.Files = {
           PrivateUsersOwnership = if m.privateUsers then "auto" else "off";
           Bind = homeBind ++ map renderBind binds;
           BindReadOnly = map renderBind roBinds;
         };
-        networkConfig = {
+        settings.Network = {
           VirtualEthernet = m.privateNetwork;
           Private = m.privateNetwork;
         };
